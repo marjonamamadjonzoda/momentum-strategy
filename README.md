@@ -7,6 +7,11 @@
 **Проектный документ:** [docs/project-description.md](docs/project-description.md)  
 **Выбранная стратегия:** Momentum (анализ устойчивого движения цены актива)
 
+**План разработки:** [GitHub Projects — Momentum Strategy](https://github.com/users/marjonamamadjonzoda/projects/3/views/1)
+
+**Архитектура:** [docs/architecture.md](docs/architecture.md)
+
+
 ---
 
 ## Требования к окружению
