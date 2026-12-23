@@ -21,6 +21,14 @@ app = FastAPI(
     lifespan=lifespan
 )
 
+@app.get("/")
+async def root():
+    return {
+        "service": SERVICE_NAME,
+        "version": SERVICE_VERSION,
+        "message": "Momentum Strategy API is running"
+    }
+
 @app.get("/health")
 async def health():
     # В первой версии компонентов нет, поэтому пустой объект
