@@ -14,7 +14,7 @@ REQUEST_TOPIC = "account.registration.request"
 RESULT_TOPIC = "account.registration.result"
 
 ACCOUNT_ID = "mamadjonzoda-marjona-mpb401"
-STRATEGY_ID = "momentum-strategy-mamadjonzoda-mpb401"
+
 
 
 def utc_now():
@@ -94,7 +94,7 @@ def main():
                 "accountId": ACCOUNT_ID,
                 "accountName": account_name,
                 "groupId": group_id,
-                "strategyId": STRATEGY_ID,
+                "strategyId": settings.strategy_id,
                 "strategyName": "Momentum Strategy - HOLD",
                 "serviceName": service_name,
                 "description": (
