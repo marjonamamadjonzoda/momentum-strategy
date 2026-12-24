@@ -1,0 +1,27 @@
+
+sequenceDiagram
+    autonumber
+
+    participant K as Kafka
+    participant S as Momentum Strategy Service
+    participant V as Event Validator
+    participant E as Strategy Engine
+
+    K->>S: Передача рыночной свечи
+    S->>V: Проверка структуры события
+
+    alt Событие корректно
+        V-->>S: Валидация успешна
+        S->>E: Передача OHLCV данных
+        E->>E: Анализ рыночной свечи
+        E-->>S: Рекомендация HOLD
+
+        S->>S: Формирование события рекомендации
+        Note right of S: causationId = eventId исходной свечи
+
+        S->>K: Публикация рекомендации
+        K-->>S: Подтверждение доставки
+    else Событие некорректно
+        V-->>S: Ошибка валидации
+        S->>S: Регистрация ошибки
+    end
